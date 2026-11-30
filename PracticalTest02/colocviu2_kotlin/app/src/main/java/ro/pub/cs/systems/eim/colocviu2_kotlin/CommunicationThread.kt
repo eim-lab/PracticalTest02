@@ -24,7 +24,7 @@ class CommunicationThread(private val serverThread: ServerThread, private val so
             val printWriter = PrintWriter(socket.getOutputStream(), true)
 
             Log.i(Constants.DEBUG_TAG, "[COMMUNICATION THREAD] Waiting for parameters from client (city / information type!")
-            // 3c) [5%] prelucrarea unei cereri provenite de la client;
+            // 3c
             val city = bufferedReader.readLine()
             val informationType = bufferedReader.readLine()
 
@@ -35,13 +35,13 @@ class CommunicationThread(private val serverThread: ServerThread, private val so
 
             val data = serverThread.data
             var weatherForecastInformation: WeatherForecastInformation? = null
-            // 3a) [10%] gestiunea obiectului local cu informațiile meteorologice solicitate anterior (verificare cache);
+            // 3a
             if (data.containsKey(city)) {
                 Log.i(Constants.DEBUG_TAG, "[COMMUNICATION THREAD] Getting the information from the cache...")
                 weatherForecastInformation = data[city]
             } else {
                 Log.i(Constants.DEBUG_TAG, "[COMMUNICATION THREAD] Getting the information from the webservice...")
-                // 3b) [20%] preluarea informațiilor meteorologice prin accesarea serviciului Internet;
+                // 3b
                 val urlString = "${Constants.WEB_SERVICE_ADDRESS}?q=$city&APPID=${Constants.WEB_SERVICE_API_KEY}&units=${Constants.UNITS}"
                 val url = URL(urlString)
                 val connection = url.openConnection() as HttpURLConnection
@@ -99,7 +99,7 @@ class CommunicationThread(private val serverThread: ServerThread, private val so
                 else -> "Wrong information type (all / temperature / wind_speed / condition / pressure / humidity)!"
             }
             
-            // 3d) [5%] transmiterea unui răspuns către clienți.
+            // 3d
             printWriter.println(result)
             printWriter.flush()
 

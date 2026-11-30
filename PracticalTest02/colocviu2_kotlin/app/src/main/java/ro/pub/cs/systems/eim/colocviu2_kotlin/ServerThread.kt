@@ -8,7 +8,7 @@ import java.net.Socket
 class ServerThread(private val port: Int) : Thread() {
 
     private var serverSocket: ServerSocket? = null
-    // 3a) [10%] gestiunea obiectului local cu informațiile meteorologice solicitate anterior;
+    // 3a
     val data: HashMap<String, WeatherForecastInformation> = HashMap()
 
     override fun run() {

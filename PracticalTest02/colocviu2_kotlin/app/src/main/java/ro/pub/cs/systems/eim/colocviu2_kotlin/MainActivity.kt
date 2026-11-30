@@ -1,14 +1,6 @@
 package ro.pub.cs.systems.eim.colocviu2_kotlin
 
-/**
- * Manual steps for the exam:
- * 1. a) Github repo PracticalTest02 with README, .gitignore, LICENSE.
- * 1. b) Download repo to local disk.
- * 1. c) Create Android project with matching name, package, API 16, etc.
- * 4. b) Query server via telnet/nc and monitor response times.
- * 5. Commit to Github.
- * 6. & 7. DNS-SD advertisement on local Linux.
- */
+
 
 import android.os.Bundle
 import android.util.Log
@@ -35,7 +27,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // 2. [15%] Să se implementeze o interfață grafică minimală pentru aplicația client-server.
+        // 2
         setContentView(R.layout.activity_main)
 
         serverPortEditText = findViewById(R.id.server_port_edit_text)
@@ -65,7 +57,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         getWeatherButton.setOnClickListener {
-            // 4. Să se implementeze funcționalitatea specifică clientului.
+            // 4
             val clientAddress = clientAddressEditText.text.toString()
             val clientPort = clientPortEditText.text.toString()
             if (clientAddress.isEmpty() || clientPort.isEmpty()) {

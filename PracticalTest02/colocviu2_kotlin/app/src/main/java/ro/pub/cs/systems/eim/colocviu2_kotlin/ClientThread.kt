@@ -20,7 +20,7 @@ class ClientThread(
 
     override fun run() {
         try {
-            // 4a) [15%] Să se acceseze funcționalitatea oferită de server prin intermediul unui client, implementat în cadrul aceleiași aplicații Android.
+            // 4a
             socket = Socket(address, port)
             if (socket == null) {
                 Log.e(Constants.DEBUG_TAG, "[CLIENT THREAD] Could not create socket!")
